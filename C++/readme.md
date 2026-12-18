@@ -21,8 +21,9 @@ $$
 - Octave o MATLAB, solamente para el análisis posterior.
 
 La versión exacta de OpenFOAM importa porque el código usa la estructura de
-compilación y las bibliotecas de OpenFOAM. Carga el entorno antes de ejecutar
-cualquier comando del caso. Por ejemplo:
+compilación y las bibliotecas de OpenFOAM. Este proyecto fue construido y
+configurado para OpenFOAM v2012; otras versiones no han sido verificadas.
+Carga el entorno antes de ejecutar cualquier comando del caso. Por ejemplo:
 
 ```bash
 source /opt/openfoam2012/etc/bashrc
@@ -38,6 +39,10 @@ flujo, consulta [validacion_openfoam.md](docs/validacion_openfoam.md).
 
 Para convertir el prototipo actual en una simulación física completa, consulta
 [mejoras_openfoam.md](docs/mejoras_openfoam.md).
+
+Para ejecutar las pruebas de continuidad y comparar el perfil con una ecuación
+numérica, consulta
+[pruebas_continuidad_openfoam.md](docs/pruebas_continuidad_openfoam.md).
 
 ## Reproducir la simulación
 
@@ -102,9 +107,9 @@ make -C C++ run
 ## Archivos principales
 
 - `parabolicFoam.C`: crea el campo `U`, asigna el perfil parabólico y exporta
--  las velocidades de las celdas.
+  las velocidades de las celdas.
 - `Make/files` y `Make/options`: configuración estándar de compilación de
-	OpenFOAM.
+  OpenFOAM.
 - `parabolicChannel/system/blockMeshDict`: define el canal rectangular y sus
 	condiciones de contorno.
 - `parabolicChannel/system/controlDict`: selecciona `parabolicFoam` y define
@@ -152,5 +157,10 @@ es:
 	octave --no-gui plotVelocity.m
 	```
 
+   Esta ejecución debe considerar los datos reales exportados por
+   `parabolicFoam`. Verifica visualmente el perfil 2D parabólico, el campo
+   vectorial 2D y el campo vectorial 3D. La validación todavía está pendiente
+   en este entorno porque Octave no está instalado.
+
 4. Comparar el perfil `Ux` con la solución parabólica y visualizar los campos
-	vectoriales.
+   vectoriales.
