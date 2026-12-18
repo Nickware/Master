@@ -111,12 +111,12 @@ make -C C++ run
 - `Make/files` y `Make/options`: configuración estándar de compilación de
   OpenFOAM.
 - `parabolicChannel/system/blockMeshDict`: define el canal rectangular y sus
-	condiciones de contorno.
+  condiciones de contorno.
 - `parabolicChannel/system/controlDict`: selecciona `parabolicFoam` y define
-	el intervalo de ejecución.
+  el intervalo de ejecución.
 - `parabolicChannel/Allrun`: ejecuta `blockMesh` y el solver.
 - `parabolicChannel/Makefile`: ofrece los objetivos `all`, `run` y `clean`
-	para ejecutar el flujo desde la carpeta del caso.
+  para ejecutar el flujo desde la carpeta del caso.
 
 ## Salidas
 

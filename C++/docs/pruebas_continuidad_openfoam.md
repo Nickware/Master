@@ -301,7 +301,104 @@ END {
 El nombre `Allclean` puede integrarse luego en el `Makefile` y en una prueba
 central que compile, limpie, ejecute y compare.
 
-## 5. Criterios de aceptación
+## 5. Procedimiento manual pendiente
+
+Las siguientes verificaciones deben ser ejecutadas por el usuario. No deben
+automatizarse ni sustituirse por suposiciones documentales hasta que exista
+una salida real que pueda revisarse.
+
+### 5.1 Revisar la sangría del README
+
+1. Abrir [`../readme.md`](../readme.md).
+2. Ir a la sección `Archivos principales`.
+3. Comprobar que cada elemento terminado contiene su descripción alineada con
+   dos espacios adicionales y que no comienza una nueva viñeta en medio de una
+   descripción.
+4. Revisar la representación final en el visor de Markdown.
+5. Marcar este punto como completado solamente si todas las descripciones se
+   muestran como texto continuo dentro del elemento correspondiente.
+
+Ejemplo de formato esperado:
+
+```markdown
+- `parabolicFoam.C`: crea el campo `U`, asigna el perfil parabólico y exporta
+  las velocidades de las celdas.
+```
+
+### 5.2 Confirmar la versión de OpenFOAM
+
+1. Ejecutar manualmente:
+
+   ```bash
+   source /ruta/a/OpenFOAM-v2012/etc/bashrc
+   command -v wmake
+   command -v blockMesh
+   command -v checkMesh
+   echo "$WM_PROJECT_DIR"
+   ```
+
+2. Confirmar que `wmake`, `blockMesh` y `checkMesh` pertenecen a OpenFOAM
+   v2012.
+3. Revisar los README y aceptar únicamente esta declaración:
+
+   ```text
+   El proyecto fue construido para OpenFOAM v2012.
+   Otras versiones no han sido verificadas.
+   ```
+
+4. Ejecutar una búsqueda manual de referencias inconsistentes:
+
+   ```bash
+   grep -RIn "OpenFOAM 10\|OpenFOAM 10 o superior" README.md C++/docs C++/readme.md
+   ```
+
+   Si el resultado no está vacío, sustituir las referencias por la declaración
+   anterior. Si la búsqueda no devuelve coincidencias, puede continuar.
+
+### 5.3 Ejecutar Octave con datos reales
+
+1. Instalar Octave solamente si no está disponible:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y octave
+   ```
+
+2. Compilar y ejecutar primero el caso OpenFOAM:
+
+   ```bash
+   make -C C++ all
+   make -C C++ run
+   ```
+
+3. Comprobar que existe el CSV real:
+
+   ```bash
+   test -s C++/parabolicChannel/octaveData/velocityData.csv
+   head -5 C++/parabolicChannel/octaveData/velocityData.csv
+   ```
+
+4. Entrar al directorio de Octave y ejecutar el script:
+
+   ```bash
+   cd Octave
+   octave --no-gui plotVelocity.m
+   ```
+
+5. Revisar manualmente las tres visualizaciones:
+
+   - perfil 2D `y` frente a `Ux`;
+   - campo vectorial 2D en el plano `XY`;
+   - campo vectorial 3D distribuido sobre el canal.
+
+6. Comparar las figuras con el CSV y registrar si la parábola, las direcciones
+de los vectores y el dominio cumplen las expectativas.
+
+7. Si falta Octave, si falta el CSV o si las figuras no coinciden con los datos,
+detener la validación y registrar el error. No marcar este punto como aprobado
+solo por haber ejecutado el comando.
+
+## 6. Criterios de aceptación
 
 La prueba de continuidad se considera exitosa cuando:
 
