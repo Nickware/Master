@@ -333,4 +333,4 @@ La mejora se considera implementada cuando:
 - [`validacion_openfoam.md`](validacion_openfoam.md) describe cómo preparar el
   contenedor y validar el estado actual.
 - Este documento define el trabajo necesario para ampliar el caso.
-- [`readme.md`](readme.md) describe la ejecución y las limitaciones vigentes.
+- [`readme.md`](../readme.md) describe la ejecución y las limitaciones vigentes.

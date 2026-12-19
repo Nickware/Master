@@ -51,7 +51,7 @@ ello.
 
 ## 2. Crear el contenedor OpenFOAM
 
-El archivo [`parabolicFoam.C`](parabolicFoam.C) usa encabezados de OpenFOAM
+El archivo [`parabolicFoam.C`](../parabolicFoam.C) usa encabezados de OpenFOAM
 v2012. El contenedor debe proporcionar esa versión, o una compatible, con
 `wmake`, `blockMesh`, `checkMesh` y `parabolicFoam`.
 

@@ -34,10 +34,10 @@ La ruta exacta del `bashrc` depende de la instalación local. La comprobación
 debe mostrar una ruta para `wmake` y un valor para `WM_PROJECT_DIR`.
 
 Para instalar OpenFOAM en un contenedor de distrobox y comprobar todo el
-flujo, consulta [validacion_openfoam.md](validacion_openfoam.md).
+flujo, consulta [validacion_openfoam.md](docs/validacion_openfoam.md).
 
 Para convertir el prototipo actual en una simulación física completa, consulta
-[mejoras_openfoam.md](mejoras_openfoam.md).
+[mejoras_openfoam.md](docs/mejoras_openfoam.md).
 
 ## Reproducir la simulación
 
