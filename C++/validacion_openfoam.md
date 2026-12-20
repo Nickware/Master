@@ -310,6 +310,26 @@ cd Octave
 octave --no-gui plotVelocity.m
 ```
 
+> **Nota:** esta validación visual debe hacerse siempre con los datos reales
+> exportados por `parabolicFoam`, no con datos generados artificialmente ni
+> con una copia editada manualmente. El CSV debe conservar las columnas
+> `x,y,z,Ux,Uy,Uz` y las filas correspondientes a los centros de las celdas.
+>
+> Comprueba las tres visualizaciones:
+>
+> - **Perfil parabólico:** el gráfico de `y` frente a `Ux` debe seguir una
+>   curva suave de máxima velocidad cerca de `y = 0.05 m` y valores menores
+>   hacia las paredes. Las muestras reales deben aproximarse a la curva
+>   teórica y no coincidir únicamente con puntos de prueba.
+> - **Campo vectorial 2D:** las flechas en el plano `XY` deben señalar
+>   principalmente en dirección `+X`, sin componentes `Uy` que predominen.
+> - **Campo vectorial 3D:** las flechas deben distribuirse sobre el canal,
+>   conservar una magnitud coherente con `Ux(y)` y permitir rotar la vista
+>   sin puntos fuera del dominio.
+>
+> Si una figura no representa estos comportamientos, no declares terminada la
+> validación: revisa el CSV, la malla y los valores generados por el solver.
+
 ## Criterios de aceptación
 
 La validación se considera exitosa cuando se cumplen todos estos puntos:

@@ -12,7 +12,7 @@ Gran parte del contenido consiste en notebooks, destinados al desarrollo de expe
 
 ### Fluidos y simulación científica
 
-- [Simulación CFD con OpenFOAM](C++/Readme.md): genera un flujo parabólico y permite estudiar la calidad de la malla y la convergencia del solver.
+- [Simulación CFD con OpenFOAM](C++/readme.md): genera un flujo parabólico y permite estudiar la calidad de la malla y la convergencia del solver.
 - [Análisis y visualización con Octave](Octave/Readme.md): procesa datos de velocidad exportados desde una simulación CFD y los compara con un perfil teórico.
 
 Estos dos proyectos forman una cadena de trabajo: OpenFOAM produce los resultados numéricos y Octave los analiza y visualiza.
