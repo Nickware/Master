@@ -17,7 +17,7 @@ Gran parte del contenido consiste en notebooks, destinados al desarrollo de expe
 
 Estos dos proyectos forman una cadena de trabajo: OpenFOAM produce los resultados numéricos y Octave los analiza y visualiza.
 
-**Requisitos principales:** Linux o WSL, OpenFOAM 10 o superior, compilador GNU, Octave o MATLAB y datos de velocidad exportados a CSV.
+**Requisitos principales:** Linux o WSL, compilador GNU, Octave o MATLAB y datos de velocidad exportados a CSV. El proyecto CFD está preparado específicamente para OpenFOAM v2012; otras versiones deben validarse por separado.
 
 ### Geología y aprendizaje automático
 
